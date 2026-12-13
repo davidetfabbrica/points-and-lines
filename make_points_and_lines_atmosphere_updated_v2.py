@@ -284,8 +284,7 @@ def make_figure(source, embeddings, coordinates):
             xaxis=dict(visible=False, showbackground=False, showgrid=False, zeroline=False),
             yaxis=dict(visible=False, showbackground=False, showgrid=False, zeroline=False),
             zaxis=dict(visible=False, showbackground=False, showgrid=False, zeroline=False),
-            aspectmode="manual",
-            aspectratio=dict(x=1, y=1, z=1),
+            aspectmode="data",
             camera=dict(eye=dict(x=1.55, y=1.55, z=1.15)),
         ),
         dragmode="orbit",
@@ -440,11 +439,11 @@ body {{
 #page-header:empty {{ display: none; }}
 
 #points-lines-plot {{
-  position: absolute !important;
-  top: 340px !important;
-  left: 0 !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2;
   width: 100vw !important;
-  height: calc(100vh - 340px) !important;
+  height: 100vh !important;
 }}
 
 #points-lines-plot .plotly,
@@ -476,10 +475,10 @@ body {{
 
   #points-lines-plot {{
     position: absolute !important;
-    top: 420px !important;
-    left: 0 !important;
-    width: 100vw !important;
-   height: calc(100vh - 420px) !important;
+  top: 340px !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: calc(100vh - 340px) !important;
   }}
 
   .page-heading {{
@@ -551,7 +550,7 @@ def main():
         if (e.touches.length !== 2 || !startDistance || !startEye) return;
 
         const newDistance = distance(e.touches);
-        const scale = Math.pow(startDistance / newDistance, 0.65);
+        const scale = startDistance / newDistance;
 
         Plotly.relayout(plot, {
             'scene.camera.eye': {
