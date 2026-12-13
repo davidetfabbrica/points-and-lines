@@ -463,6 +463,15 @@ body {{
   padding-top: 115px;
 }}
 
+ #page-header {{
+    background: linear-gradient(
+      to bottom,
+      rgba(2, 7, 19, 1) 0%,
+      rgba(2, 7, 19, 0.98) 75%,
+      rgba(2, 7, 19, 0) 100%
+    );
+  }}
+
 .koi-logo {{
   position: absolute;
   top: 0;
@@ -474,11 +483,11 @@ body {{
 }}
 
   #points-lines-plot {{
-    position: absolute !important;
-  top: 340px !important;
+   position: fixed !important;
+  top: 0 !important;
   left: 0 !important;
   width: 100vw !important;
-  height: calc(100vh - 340px) !important;
+  height: 100vh !important;
   }}
 
   .page-heading {{
