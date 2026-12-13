@@ -455,29 +455,30 @@ body {{
 
 @media (max-width: 600px) {{
   #page-header {{
-    position: absolute;
-    top: 155px;
-    left: 20px;
-    right: 20px;
-    max-width: none;
-  }}
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  right: 20px;
+  max-width: none;
+  padding-top: 115px;
+}}
 
-  .koi-logo {{
-    position: absolute;
-    top: 20px;
-    left: 20px;
-    width: 160px;
-    height: auto;
-    max-height: none;
-    margin: 0;
-  }}
+.koi-logo {{
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 160px;
+  height: auto;
+  max-height: none;
+  margin: 0;
+}}
 
   #points-lines-plot {{
     position: absolute !important;
-    top: 0 !important;
+    top: 340px !important;
     left: 0 !important;
     width: 100vw !important;
-    height: 100vh !important;
+   height: calc(100vh - 340px) !important;
   }}
 
   .page-heading {{
