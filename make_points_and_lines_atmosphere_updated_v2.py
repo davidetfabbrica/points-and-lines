@@ -439,11 +439,11 @@ body {{
 #page-header:empty {{ display: none; }}
 
 #points-lines-plot {{
-  position: fixed !important;
-  inset: 0 !important;
-  z-index: 2;
+  position: absolute !important;
+  top: 340px !important;
+  left: 0 !important;
   width: 100vw !important;
-  height: 100vh !important;
+  height: calc(100vh - 340px) !important;
 }}
 
 #points-lines-plot .plotly,
@@ -475,10 +475,10 @@ body {{
 
   #points-lines-plot {{
     position: absolute !important;
-    top: 340px !important;
+    top: 420px !important;
     left: 0 !important;
     width: 100vw !important;
-   height: calc(100vh - 340px) !important;
+   height: calc(100vh - 420px) !important;
   }}
 
   .page-heading {{
