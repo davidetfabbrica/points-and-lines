@@ -551,7 +551,7 @@ def main():
         if (e.touches.length !== 2 || !startDistance || !startEye) return;
 
         const newDistance = distance(e.touches);
-        const scale = startDistance / newDistance;
+        const scale = Math.pow(startDistance / newDistance, 0.65);
 
         Plotly.relayout(plot, {
             'scene.camera.eye': {
