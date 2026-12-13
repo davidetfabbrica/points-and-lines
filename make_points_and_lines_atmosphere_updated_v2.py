@@ -523,7 +523,54 @@ def main():
 
     html_doc = html_doc.replace("</head>", style_block + "\n</head>", 1)
     html_doc = html_doc.replace("<body>", "<body>\n" + body_markup, 1)
+    pinch_script = """
+<script>
+(function () {
+    const plot = document.getElementById('points-lines-plot');
+    if (!plot) return;
 
+    let startDistance = null;
+    let startEye = null;
+
+    function distance(touches) {
+        const dx = touches[0].clientX - touches[1].clientX;
+        const dy = touches[0].clientY - touches[1].clientY;
+        return Math.hypot(dx, dy);
+    }
+
+    plot.addEventListener('touchstart', function(e) {
+        if (e.touches.length === 2) {
+            startDistance = distance(e.touches);
+            const eye = plot._fullLayout.scene.camera.eye;
+            startEye = {x: eye.x, y: eye.y, z: eye.z};
+        }
+    }, {passive: true});
+
+    plot.addEventListener('touchmove', function(e) {
+        if (e.touches.length !== 2 || !startDistance || !startEye) return;
+
+        const newDistance = distance(e.touches);
+        const scale = startDistance / newDistance;
+
+        Plotly.relayout(plot, {
+            'scene.camera.eye': {
+                x: startEye.x * scale,
+                y: startEye.y * scale,
+                z: startEye.z * scale
+            }
+        });
+    }, {passive: true});
+
+    plot.addEventListener('touchend', function(e) {
+        if (e.touches.length < 2) {
+            startDistance = null;
+            startEye = null;
+        }
+    });
+})();
+</script>
+"""
+    html_doc = html_doc.replace("</body>", pinch_script + "\n</body>", 1)
     OUTPUT_PATH.write_text(html_doc, encoding="utf-8")
 
     edge_count = sum(len(group) for group in build_edges(embeddings))
