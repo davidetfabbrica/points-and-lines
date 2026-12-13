@@ -466,7 +466,7 @@ body {{
  #page-header {{
     background: linear-gradient(
       to bottom,
-      rgba(2, 7, 19, 1) 0%,
+      rgba(2, 7, 19, 0) 0%,
       rgba(2, 7, 19, 0.98) 75%,
       rgba(2, 7, 19, 0) 100%
     );
