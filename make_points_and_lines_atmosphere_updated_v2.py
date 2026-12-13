@@ -46,7 +46,7 @@ GOOGLE_FONTS_URL = (
 HEADING_FONT = "'Roboto Mono', sans-serif"
 BODY_FONT = "'Roboto Mono', sans-serif"
 
-LOGO_FILE = "koi-logo.svg"
+LOGO_FILE = "koi-logo.png"
 LOGO_WIDTH = 1048  # pixels
 
 # Leave as "none" to use only the built-in atmospheric gradients.
@@ -306,7 +306,7 @@ def make_page_overlay():
     if additional:
         text_parts.append(f'<div class="additional-text">{additional}</div>')
 
-    logo_html = ""
+    _html = ""
     logo_candidates = [
         LOGO_PATH,
         Path.cwd() / LOGO_FILE,
@@ -314,13 +314,13 @@ def make_page_overlay():
     logo_file = next((candidate for candidate in logo_candidates if candidate.is_file()), None)
 
     if logo_file:
-        svg_bytes = logo_file.read_bytes()
-        svg_base64 = base64.b64encode(svg_bytes).decode("ascii")
+        logo_bytes = logo_file.read_bytes()
+        logo_base64 = base64.b64encode(logo_bytes).decode("ascii")
         logo_html = (
-            f'<img class="koi-logo" src="data:image/svg+xml;base64,{svg_base64}" '
-            f'alt="Kói" />'
+        f'<img class="koi-logo" src="data:image/png;base64,{logo_base64}" '
+        f'alt="Kói" />'
         )
-        print(f"Logo embedded from: {logo_file}")
+        print(f"Logo embedded from: logo{logo_file}")
     else:
         print(
             f"Note: {LOGO_FILE} was not found in the script folder "
@@ -464,7 +464,7 @@ body {{
 }}
 
  #page-header {{
-      background: transparent;
+    background: transparent;
   }}
 
 .koi-logo {{
