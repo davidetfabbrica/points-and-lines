@@ -10,6 +10,8 @@ Each point represents a text sample. Lines connect semantically similar points, 
 
 The result is a visual interpretation of linguistic patterns, presented as an interactive, three-dimensional artwork.
 
+Interactive version running at: https://huggingface.co/spaces/dk01t4un4/points-and-lines 
+
 ## Technology stack
 
 - **Python** : data processing and application logic.
