@@ -1,5 +1,7 @@
 # Points and Lines // 点と線
 
+![Points and Lines](images/points-and-lines-preview.png)
+
 **Points and Lines** **(点と線)** is a generative visual artwork exploring patterns and relationships in contemporary digital language.
 
 The application processes a collection of text using a language embedding model, converting each text into a numerical representation. These representations are then reduced to three-dimensional coordinates and plotted as an interactive network.
